@@ -9,21 +9,33 @@ class ExThread implements Runnable{
         t.start();
     }
     public void run(){
-        for (int i = 0; i < 5; i++) {
-            System.out.println("Thread: " + t.getName() + " is running...");
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+        System.out.println(t.getName() + " is starting...");
+        try {
+            for (int i = 0; i < 3; i++) {
+                Thread.sleep(400);
+                System.out.println(t.getName() + " is running... with count: " + i);
             }
+        } catch (Exception e) {
+            System.out.println("Exception caught..." + e.getMessage());
         }
-    }
+        System.out.println(t.getName() + " is terminating.");
+    }  
 }
 
 public class Experiment {
     public static void main(String[] args) {
-        ExThread e1 = new ExThread("1");
-        ExThread e2 = new ExThread("2");
-        ExThread e3 = new ExThread("3");
+        System.out.println("Main thread is running...");
+        ExThread e1 = new ExThread("Thread 1");
+        ExThread e2 = new ExThread("Thread 2");
+        ExThread e3 = new ExThread("Thread 3");
+        for (int i = 0; i < 10; i++) {
+            try {
+                System.out.print(".");
+                Thread.sleep(500);
+            } catch (Exception e) {
+                System.out.println(("Exception caught..."));
+            }
+        }
+        System.out.println(("Session terminated..."));
     }
 }
