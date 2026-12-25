@@ -1,3 +1,5 @@
+package StringHandling;
+
 //import java.util.Scanner;
 
 class StringOP{
